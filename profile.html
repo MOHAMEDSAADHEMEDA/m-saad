@@ -1,0 +1,369 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ط§ظ„ظ…ظ„ظپ ط§ظ„ط´ط®طµظٹ | ظ…ظ†طµط© ط§ظ„ط£ط«ط§ط« ظˆط§ظ„ط¯ظٹظƒظˆط± ط§ظ„ظپط§ط®ط±ط©</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .profile-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-header {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+        }
+
+        .profile-info h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .profile-info p {
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .profile-stat {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-right: 20px;
+            margin-top: 15px;
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .orders-list {
+            list-style: none;
+        }
+
+        .order-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-right: 4px solid #667eea;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .order-date {
+            font-size: 13px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .order-total {
+            font-size: 16px;
+            color: #27ae60;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .profile-avatar {
+                margin: 0 auto;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">ًںڈ  ظ…ظ†طµط© ط§ظ„ط£ط«ط§ط« ظˆط§ظ„ط¯ظٹظƒظˆط± ط§ظ„ظپط§ط®ط±ط©</div>
+            <nav>
+                <a href="index.html" class="nav-link">ًںڈ  ط§ظ„ط±ط¦ظٹط³ظٹط©</a>
+                <a href="index.html" class="nav-link">ًں›’ ط§ظ„ظ…طھط¬ط±</a>
+            </nav>
+            <span class="icons">
+                <a href="index.html" style="text-decoration: none; color: #667eea; font-weight: bold; margin-right: 15px;">â†گ ط§ظ„ط¹ظˆط¯ط© ظ„ظ„ظ…ظ†طµط©</a>
+            </span>
+        </div>
+    </header>
+
+    <main>
+        <div class="profile-container">
+            <!-- ظ…ط¹ظ„ظˆظ…ط§طھ ط§ظ„ظ…ط³طھط®ط¯ظ… ط§ظ„ط£ط³ط§ط³ظٹط© -->
+            <div class="profile-section">
+                <div class="profile-header">
+                    <div class="profile-avatar" data-profile-avatar>ًں‘¤</div>
+                    <div class="profile-info">
+                        <h2 id="profileName"></h2>
+                        <p>ًں“§ ط§ظ„ط¨ط±ظٹط¯ ط§ظ„ط¥ظ„ظƒطھط±ظˆظ†ظٹ: <span id="profileEmail"></span></p>
+                        <p>ًںژ‚ طھط§ط±ظٹط® ط§ظ„ظ…ظٹظ„ط§ط¯: <span id="profileDob"></span></p>
+                        <p>ًں“… طھط§ط±ظٹط® ط§ظ„ط§ظ†ط¶ظ…ط§ظ…: <span id="profileJoinDate"></span></p>
+                        <div class="profile-stat">
+                            <span class="stat-number" id="orderCount">0</span>
+                            <span class="stat-label">ط·ظ„ط¨ط§طھ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">ظ…ط¹ظ„ظˆظ…ط§طھ ط§ظ„ط­ط³ط§ط¨</div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">ظ…ط¹ط±ظپ ط§ظ„ظ…ط³طھط®ط¯ظ…</div>
+                        <div class="info-value" id="profileId"></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">ط­ط§ظ„ط© ط§ظ„ط­ط³ط§ط¨</div>
+                        <div class="info-value">âœ… ظ†ط´ط·</div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="openEditProfile()">âœڈï¸ڈ طھط¹ط¯ظٹظ„ ط§ظ„ط¨ظٹط§ظ†ط§طھ</button>
+                    <button class="btn-secondary" onclick="openChangePassword()">ًں”گ طھط؛ظٹظٹط± ظƒظ„ظ…ط© ط§ظ„ظ…ط±ظˆط±</button>
+                    <button class="btn-danger" onclick="confirmLogout()">ًںڑھ طھط³ط¬ظٹظ„ ط§ظ„ط®ط±ظˆط¬</button>
+                </div>
+            </div>
+
+            <!-- ط§ظ„ط·ظ„ط¨ط§طھ ط§ظ„ط³ط§ط¨ظ‚ط© -->
+            <div class="profile-section">
+                <div class="section-title">ط§ظ„ط·ظ„ط¨ط§طھ ط§ظ„ط³ط§ط¨ظ‚ط©</div>
+                <div id="ordersList">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">ًں“¦</div>
+                        <p>ظ„ط§ طھظˆط¬ط¯ ط·ظ„ط¨ط§طھ ط³ط§ط¨ظ‚ط©</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background: #333; color: #fff; text-align: center; padding: 20px; margin-top: 50px;">
+        <p>&copy; 2026 ظ…ظ†طµط© ط§ظ„ط£ط«ط§ط« ظˆط§ظ„ط¯ظٹظƒظˆط± ط§ظ„ظپط§ط®ط±ط© | ط¬ظ…ظٹط¹ ط§ظ„ط­ظ‚ظˆظ‚ ظ…ط­ظپظˆط¸ط©</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // طھط­ظ…ظٹظ„ ط¨ظٹط§ظ†ط§طھ ط§ظ„ظ…ط³طھط®ط¯ظ… ط¹ظ†ط¯ ظپطھط­ ط§ظ„طµظپط­ط©
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = getCurrentUser();
+            
+            if (!user) {
+                window.location.href = 'login-register.html';
+                return;
+            }
+
+            // ظ…ظ„ط، ط¨ظٹط§ظ†ط§طھ ط§ظ„ظ…ط³طھط®ط¯ظ…
+            document.getElementById('profileName').textContent = user.name;
+            document.getElementById('profileEmail').textContent = user.email;
+            document.getElementById('profileDob').textContent = new Date(user.dob).toLocaleDateString('ar-EG');
+            document.getElementById('profileId').textContent = user.id;
+            
+            // طھط§ط±ظٹط® ط§ظ„ط§ظ†ط¶ظ…ط§ظ…
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userData = users.find(u => u.id === user.id);
+            if (userData && userData.registrationDate) {
+                const joinDate = new Date(userData.registrationDate).toLocaleDateString('ar-EG');
+                document.getElementById('profileJoinDate').textContent = joinDate;
+            }
+
+            // طھط­ظ…ظٹظ„ ط§ظ„ط·ظ„ط¨ط§طھ
+            loadUserOrders();
+        });
+
+        // طھط­ظ…ظٹظ„ ط·ظ„ط¨ط§طھ ط§ظ„ظ…ط³طھط®ط¯ظ…
+        function loadUserOrders() {
+            const user = getCurrentUser();
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userData = users.find(u => u.id === user.id);
+            
+            const ordersList = document.getElementById('ordersList');
+            
+            if (!userData || !userData.orders || userData.orders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">ًں“¦</div>
+                        <p>ظ„ط§ طھظˆط¬ط¯ ط·ظ„ط¨ط§طھ ط³ط§ط¨ظ‚ط©</p>
+                    </div>
+                `;
+                return;
+            }
+
+            document.getElementById('orderCount').textContent = userData.orders.length;
+
+            let html = '<ul class="orders-list">';
+            userData.orders.forEach(order => {
+                const orderDate = new Date(order.date).toLocaleDateString('ar-EG');
+                html += `
+                    <li class="order-item">
+                        <div class="order-id">ط§ظ„ط·ظ„ط¨: #${order.id}</div>
+                        <div class="order-date">ًں“… ${orderDate}</div>
+                        <div class="order-total">ط§ظ„ظ…ط¬ظ…ظˆط¹: ${order.total} ط¬.ظ…</div>
+                    </li>
+                `;
+            });
+            html += '</ul>';
+
+            ordersList.innerHTML = html;
+        }
+
+        // طھط¹ط¯ظٹظ„ ط§ظ„ط¨ظٹط§ظ†ط§طھ
+        function openEditProfile() {
+            alert('âڑ ï¸ڈ ظ‡ط°ظ‡ ط§ظ„ظ…ظٹط²ط© ظ‚ظٹط¯ ط§ظ„طھط·ظˆظٹط±');
+            // ط³ظٹطھظ… طھط·ظˆظٹط±ظ‡ط§ ظ„ط§ط­ظ‚ط§ظ‹
+        }
+
+        // طھط؛ظٹظٹط± ظƒظ„ظ…ط© ط§ظ„ظ…ط±ظˆط±
+        function openChangePassword() {
+            alert('âڑ ï¸ڈ ظ‡ط°ظ‡ ط§ظ„ظ…ظٹط²ط© ظ‚ظٹط¯ ط§ظ„طھط·ظˆظٹط±');
+            // ط³ظٹطھظ… طھط·ظˆظٹط±ظ‡ط§ ظ„ط§ط­ظ‚ط§ظ‹
+        }
+
+        // طھط£ظƒظٹط¯ طھط³ط¬ظٹظ„ ط§ظ„ط®ط±ظˆط¬
+        function confirmLogout() {
+            if (confirm('ظ‡ظ„ ط£ظ†طھ ظ…طھط£ظƒط¯ ظ…ظ† ط±ط؛ط¨طھظƒ ظپظٹ طھط³ط¬ظٹظ„ ط§ظ„ط®ط±ظˆط¬طں')) {
+                logoutUser();
+            }
+        }
+    </script>
+</body>
+</html>

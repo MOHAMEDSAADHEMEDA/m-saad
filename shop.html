@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ط§ظ„ظ…طھط¬ط± | ظ…ظ†طµط© ط§ظ„ط£ط«ط§ط« ظˆط§ظ„ط¯ظٹظƒظˆط±</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">ًںڈ  ظ…ظ†طµط© ط§ظ„ط£ط«ط§ط« ظˆط§ظ„ط¯ظٹظƒظˆط± ط§ظ„ظپط§ط®ط±ط©</div>
+            <nav>
+                <a href="index.html" class="nav-link">ًںڈ  ط§ظ„ط±ط¦ظٹط³ظٹط©</a>
+                <a href="about.html" class="nav-link">â„¹ï¸ڈ ط¹ظ† ط§ظ„ظ…ظ†طµط©</a>
+                <a href="shop.html" class="nav-link active">ًں›’ ط§ظ„ظ…طھط¬ط±</a>
+                <a href="contact.html" class="nav-link">ًں“‍ طھظˆط§طµظ„</a>
+            </nav>
+            <span class="icons">
+                <img src="assets/icons/search.svg" alt="ط¨ط­ط«" class="icon" title="ط¨ط­ط«">
+                <img src="assets/icons/cart.svg" alt="ط³ظ„ط© ط§ظ„ظ…ط´طھط±ظٹط§طھ" class="icon" title="ط§ظ„ط³ظ„ط©">
+                <span class="cart-count"></span>
+                <img src="assets/icons/user.svg" alt="ط§ظ„ط¨ط±ظˆظپط§ظٹظ„" class="icon" title="ط§ظ„ط¨ط±ظˆظپط§ظٹظ„">
+            </span>
+        </div>
+    </header>
+
+    <main>
+        <!-- طµظپط­ط© ظپظˆظ‚ظٹط© ظ„ظ„ظ…طھط¬ط± -->
+        <section class="page-header">
+            <div class="header-content">
+                <h1>ًں›چï¸ڈ ظƒطھط§ظ„ظˆط¬ ط§ظ„ظ…طھط¬ط±</h1>
+                <p>ط§ظƒطھط´ظپ ظ…ط¬ظ…ظˆط¹طھظ†ط§ ط§ظ„ظƒط§ظ…ظ„ط© ظ…ظ† ط§ظ„ط£ط«ط§ط« ظˆط§ظ„ط¯ظٹظƒظˆط± ط§ظ„ظپط§ط®ط±</p>
+            </div>
+        </section>
+
+        <!-- ظ‚ط³ظ… ط§ظ„طھطµظپظٹط© ظˆط§ظ„ظ…ظ†طھط¬ط§طھ -->
+        <section style="padding: 60px 40px; background: white;">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 20px;">
+                    <div>
+                        <h2 style="color: #1e3c72; font-size: 1.8em; margin-bottom: 10px;">ط¬ظ…ظٹط¹ ط§ظ„ظ…ظ†طھط¬ط§طھ</h2>
+                        <p style="color: #666;">طھطµظپط­ ط£ظپط¶ظ„ ط§ط®طھظٹط§ط±ط§طھ ط§ظ„ط£ط«ط§ط« ظˆط§ظ„ط¯ظٹظƒظˆط±</p>
+                    </div>
+                    <button id="admin-button" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 25px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; transition: all 0.3s ease;">âڑ™ï¸ڈ ط¥ط¯ط§ط±ط© ط§ظ„ظ…ظ†طھط¬ط§طھ</button>
+                </div>
+
+                <!-- ظ‚ط³ظ… طھطµظپط­ ط§ظ„طھطµظ†ظٹظپط§طھ -->
+                <div style="margin-bottom: 40px;">
+                    <h3 style="color: #1e3c72; font-size: 1.3em; margin-bottom: 20px;">ًںڈ·ï¸ڈ طھطµظپط­ ط§ظ„طھطµظ†ظٹظپط§طھ</h3>
+                    <div id="categories-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;"></div>
+                </div>
+
+                <div id="product-list"></div>
+            </div>
+        </section>
+
+        <!-- ظ‚ط³ظ… ط§ظ„ط¯ط¹ظˆط© ظ„ظ„ط¹ظ…ظ„ -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>ظ„ظ… طھط¬ط¯ ظ…ط§ طھط¨ط­ط« ط¹ظ†ظ‡طں</h2>
+                <p>طھظˆط§طµظ„ ظ…ط¹ظ†ط§ ظ„ط·ظ„ط¨ ظ…ظ†طھط¬ ظ…ط¹ظٹظ† ط£ظˆ ظ„ظ„ط­طµظˆظ„ ط¹ظ„ظ‰ ط¹ط±ط¶ ط®ط§طµ</p>
+                <a href="contact.html" class="btn btn-secondary btn-large" style="background: white; color: #667eea; border: 2px solid white;">ًں“‍ طھظˆط§طµظ„ ظ…ط¹ظ†ط§</a>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 40px 20px; margin-top: 60px;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 30px;">
+                <div>
+                    <h3 style="margin-bottom: 15px; font-size: 1.2em; border-bottom: 2px solid #667eea; padding-bottom: 10px;">ًں“‍ ط§ظ„طھظˆط§طµظ„</h3>
+                    <p style="margin: 10px 0;"><strong>ط§ظ„ظ‡ط§طھظپ:</strong> <a href="tel:01019044529" style="color: #a8d5ff; text-decoration: none;">01019044529</a></p>
+                    <p style="margin: 10px 0;"><strong>ط§ظ„ط¨ط±ظٹط¯:</strong> <a href="mailto:www.mohamed12.link@gmail.com" style="color: #a8d5ff; text-decoration: none;">www.mohamed12.link@gmail.com</a></p>
+                    <p style="margin: 10px 0;"><strong>ط§ظ„ط¹ظ†ظˆط§ظ†:</strong> ظƒظپط±ط§ظ„ط´ظٹط®طŒ ط´ط§ط±ط¹ ط§ظ„ط§ط³طھط§ط¯ - ظ…طµط±</p>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 15px; font-size: 1.2em; border-bottom: 2px solid #667eea; padding-bottom: 10px;">ًں•گ ط³ط§ط¹ط§طھ ط§ظ„ط¹ظ…ظ„</h3>
+                    <p style="margin: 10px 0;"><strong>ط³ط§ط¹ط§طھ ط§ظ„ط¹ظ…ظ„:</strong> 9 طµط¨ط§ط­ط§ظ‹ - 12 ظ…ط³ط§ط،ظ‹</p>
+                    <p style="margin: 10px 0;"><strong>ط§ظ„ط¯ط¹ظ… ط§ظ„ظپظ†ظٹ:</strong> 24/24 ط·ظˆط§ظ„ ط§ظ„ط³ظ†ط©</p>
+                    <p style="margin: 10px 0;"><strong>ط®ط¯ظ…ط© ط§ظ„ط¹ظ…ظ„ط§ط،:</strong> 24/24 ط·ظˆط§ظ„ ط§ظ„ط£ط³ط¨ظˆط¹</p>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 15px; font-size: 1.2em; border-bottom: 2px solid #667eea; padding-bottom: 10px;">ًں”— ط±ظˆط§ط¨ط· ط³ط±ظٹط¹ط©</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><a href="index.html" style="color: #a8d5ff; text-decoration: none; margin: 8px 0; display: block;">ًںڈ  ط§ظ„طµظپط­ط© ط§ظ„ط±ط¦ظٹط³ظٹط©</a></li>
+                        <li><a href="shop.html" style="color: #a8d5ff; text-decoration: none; margin: 8px 0; display: block;">ًں›’ ط§ظ„ظ…طھط¬ط±</a></li>
+                        <li><a href="about.html" style="color: #a8d5ff; text-decoration: none; margin: 8px 0; display: block;">â„¹ï¸ڈ ط¹ظ† ط§ظ„ظ…ظ†طµط©</a></li>
+                        <li><a href="contact.html" style="color: #a8d5ff; text-decoration: none; margin: 8px 0; display: block;">ًں“‍ ط§طھطµظ„ ط¨ظ†ط§</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; text-align: center;">
+                <p style="margin: 10px 0; font-size: 0.9em;">ًںڈھ ظ…ظ†طµط© ط§ظ„ط£ط«ط§ط« ظˆط§ظ„ط¯ظٹظƒظˆط± ط§ظ„ظپط§ط®ط±ط© آ© 2026 | ط¬ظ…ظٹط¹ ط§ظ„ط­ظ‚ظˆظ‚ ظ…ط­ظپظˆط¸ط©</p>
+                <p style="margin: 10px 0; font-size: 0.9em; color: #a8d5ff;">ظ…ط±ط­ط¨ط§ظ‹ ط¨ظƒ ظپظٹ ط£ظپط¶ظ„ ظ…ظ†طµط© ظ…طھط®طµطµط© ظپظٹ ط§ظ„ط£ط«ط§ط« ظˆط§ظ„ط¯ظٹظƒظˆط± ط§ظ„ظپط§ط®ط±</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/shared.js"></script>
+    <script src="js/shop.js"></script>
+    <script>
+        document.getElementById('admin-button').addEventListener('click', function() {
+    <!-- admin panel removed -->
+        });
+    </script>
+</body>
+</html>

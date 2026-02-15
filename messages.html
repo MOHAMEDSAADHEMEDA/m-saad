@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ط§ظ„ط±ط³ط§ط¦ظ„ ط§ظ„ظ…ط³طھظ‚ط¨ظ„ط© | SAYMON</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            direction: rtl;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        h1 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .message-list {
+            display: grid;
+            gap: 20px;
+        }
+        .message-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fafafa;
+            transition: all 0.3s;
+            border-right: 4px solid #667eea;
+        }
+        .message-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .sender-info {
+            flex: 1;
+            min-width: 200px;
+        }
+        .sender-name {
+            font-weight: bold;
+            color: #1e3c72;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        .sender-contact {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .sender-contact a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        .message-time {
+            color: #999;
+            font-size: 0.85em;
+            white-space: nowrap;
+        }
+        .message-id {
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+        .message-subject {
+            background: #e8f0fe;
+            color: #1e3c72;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin: 10px 0;
+            display: inline-block;
+        }
+        .message-body {
+            background: white;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+            line-height: 1.6;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .message-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+        .btn-reply {
+            background: #667eea;
+            color: white;
+        }
+        .btn-reply:hover {
+            background: #5568d3;
+        }
+        .btn-delete {
+            background: #ff4757;
+            color: white;
+        }
+        .btn-delete:hover {
+            background: #e83e50;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        .empty-state-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .refresh-btn {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .refresh-btn:hover {
+            background: #5568d3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ًں“§ ط§ظ„ط±ط³ط§ط¦ظ„ ط§ظ„ظ…ط³طھظ‚ط¨ظ„ط©</h1>
+        <p class="subtitle">ط¬ظ…ظٹط¹ ط§ظ„ط±ط³ط§ط¦ظ„ ظ…ظ† ط¹ظ…ظ„ط§ط، ط§ظ„ظ…ظ†طµط©</p>
+
+        <button class="refresh-btn" onclick="loadMessages()">ًں”„ طھط­ط¯ظٹط« ط§ظ„ط±ط³ط§ط¦ظ„</button>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="total-messages">0</div>
+                <div class="stat-label">ط¥ط¬ظ…ط§ظ„ظٹ ط§ظ„ط±ط³ط§ط¦ظ„</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="new-messages">0</div>
+                <div class="stat-label">ط±ط³ط§ط¦ظ„ ط¬ط¯ظٹط¯ط©</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="today-messages">0</div>
+                <div class="stat-label">ط±ط³ط§ط¦ظ„ ط§ظ„ظٹظˆظ…</div>
+            </div>
+        </div>
+
+        <div class="message-list" id="message-list">
+            <div class="empty-state">
+                <div class="empty-state-icon">ًں“­</div>
+                <p>ط¬ط§ط±ظٹ طھط­ظ…ظٹظ„ ط§ظ„ط±ط³ط§ط¦ظ„...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loadMessages() {
+            const xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        try {
+                            const messages = JSON.parse(xhr.responseText) || [];
+                            displayMessages(messages);
+                        } catch (e) {
+                            showNotice('ط®ط·ط£ ظپظٹ طھط­ظ…ظٹظ„ ط§ظ„ط±ط³ط§ط¦ظ„');
+                        }
+                    } else {
+                        showNotice('ط®ط·ط£ ظپظٹ ط§ظ„ط§طھطµط§ظ„ ط¨ط§ظ„ط®ط§ط¯ظ…');
+                    }
+                }
+            };
+            xhr.open('GET', '../data/contacts.json', true);
+            xhr.send();
+        }
+
+        function displayMessages(messages) {
+            const list = document.getElementById('message-list');
+            const totalEl = document.getElementById('total-messages');
+            const newEl = document.getElementById('new-messages');
+            const todayEl = document.getElementById('today-messages');
+
+            totalEl.textContent = messages.length;
+            
+            let newCount = 0;
+            let todayCount = 0;
+            const today = new Date().toLocaleDateString('ar-SA');
+
+            if (messages.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">ًں“­</div>
+                        <p>ظ„ط§ طھظˆط¬ط¯ ط±ط³ط§ط¦ظ„ ط­ط§ظ„ظٹط§ظ‹</p>
+                    </div>
+                `;
+                newEl.textContent = '0';
+                todayEl.textContent = '0';
+                return;
+            }
+
+            list.innerHTML = '';
+
+            messages.forEach((msg, index) => {
+                if (msg.status === 'new') newCount++;
+                if (msg.timestamp.includes(today)) todayCount++;
+
+                let subjectEmoji = 'ًں“§';
+                if (msg.subject.includes('ط§ط³طھظپط³ط§ط±')) subjectEmoji = 'ًں”چ';
+                if (msg.subject.includes('ط´ظƒظˆظ‰')) subjectEmoji = 'âڑ ï¸ڈ';
+                if (msg.subject.includes('ط§ظ‚طھط±ط§ط­')) subjectEmoji = 'ًں’،';
+
+                const card = document.createElement('div');
+                card.className = 'message-card';
+                card.innerHTML = `
+                    <div class="message-header">
+                        <div class="sender-info">
+                            <div class="sender-name">ًں‘¤ ${escapeHtml(msg.name)}</div>
+                            <div class="sender-contact">
+                                ًں“§ <a href="mailto:${escapeHtml(msg.email)}">${escapeHtml(msg.email)}</a>
+                                ${msg.phone ? '<br>ًں“± <a href="tel:' + escapeHtml(msg.phone) + '">' + escapeHtml(msg.phone) + '</a>' : ''}
+                            </div>
+                        </div>
+                        <div style="text-align: left;">
+                            <div class="message-time">âڈ° ${msg.timestamp}</div>
+                            <div class="message-id">#${msg.id}</div>
+                        </div>
+                    </div>
+                    <div class="message-subject">${subjectEmoji} ${escapeHtml(msg.subject)}</div>
+                    <div class="message-body">${escapeHtml(msg.message)}</div>
+                    <div class="message-footer">
+                        <button class="btn btn-reply" onclick="replyToMessage('${escapeHtml(msg.email)}', '${escapeHtml(msg.name)}')">ًں’¬ ط±ط¯ ط§ظ„ط¢ظ†</button>
+                        <button class="btn btn-delete" onclick="deleteMessage(${index})">ًں—‘ï¸ڈ ط­ط°ظپ</button>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+
+            newEl.textContent = newCount;
+            todayEl.textContent = todayCount;
+        }
+
+        function replyToMessage(email, name) {
+            window.location.href = `mailto:${email}?subject=ط±ط¯ ط¹ظ„ظ‰ ط±ط³ط§ظ„طھظƒ - ظ…ظ†طµط© ط§ظ„ط£ط«ط§ط« ظˆط§ظ„ط¯ظٹظƒظˆط±&body=ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ${name},\n\nط´ظƒط±ط§ظ‹ ظ„ظƒ ط¹ظ„ظ‰ طھظˆط§طµظ„ظƒ ظ…ط¹ظ†ط§...`;
+        }
+
+        function deleteMessage(index) {
+            if (confirm('ظ‡ظ„ طھط±ظٹط¯ ط­ط°ظپ ظ‡ط°ظ‡ ط§ظ„ط±ط³ط§ظ„ط©طں')) {
+                const xhr = new XMLHttpRequest();
+                xhr.open('GET', `../api/delete-contact.php?index=${index}`, true);
+                xhr.onreadystatechange = function() {
+                    if (xhr.readyState === 4 && xhr.status === 200) {
+                        loadMessages();
+                    }
+                };
+                xhr.send();
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showNotice(msg) {
+            alert(msg);
+        }
+
+        // طھط­ظ…ظٹظ„ ط§ظ„ط±ط³ط§ط¦ظ„ ط¹ظ†ط¯ ظپطھط­ ط§ظ„طµظپط­ط©
+        loadMessages();
+
+        // طھط­ط¯ظٹط« ط§ظ„ط±ط³ط§ط¦ظ„ ظƒظ„ 30 ط«ط§ظ†ظٹط©
+        setInterval(loadMessages, 30000);
+    </script>
+</body>
+</html>
